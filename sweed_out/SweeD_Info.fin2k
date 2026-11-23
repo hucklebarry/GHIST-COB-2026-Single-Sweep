@@ -1,0 +1,33 @@
+
+
+                                      _______________
+
+                                           SweeD
+                                      _______________
+
+
+
+ SweeD version 3.1 released by Nikolaos Alachiotis and Pavlos Pavlidis in January 2013.
+
+
+ Command:
+
+	 ../tools/SweeD -name fin2k -input ../onesweep.final.vcf -grid 2000 -folded
+
+
+ Alignment 1
+
+		Sequences:		50
+		Sites:			629667
+		Discarded sites:	0
+
+		Processing:		166.96 seconds
+
+		Position:		1.046195e+08
+		Likelihood:		4.181614e+02
+		Alpha:			2.348276e-06
+
+
+ Total elapsed time 166.96 seconds.
+
+

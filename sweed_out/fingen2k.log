@@ -1,0 +1,34 @@
+
+
+                                      _______________
+
+                                           SweeD
+                                      _______________
+
+
+
+ SweeD version 3.1 released by Nikolaos Alachiotis and Pavlos Pavlidis in January 2013.
+
+
+ Command:
+
+	 ../tools/SweeD -name fingen2k -input chr9_genetic.vcf -grid 2000 -folded -osfs chr9_folded.sfs
+
+
+ Alignment 1
+
+		Chromosome:		9
+		Sequences:		50
+		Sites:			629667
+		Discarded sites:	0
+
+		Processing:		180.62 seconds
+
+		Position:		1.027511e+08
+		Likelihood:		3.942127e+02
+		Alpha:			4.004764e-06
+
+
+ Total elapsed time 180.62 seconds.
+
+

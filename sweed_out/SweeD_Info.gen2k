@@ -1,0 +1,33 @@
+
+
+                                      _______________
+
+                                           SweeD
+                                      _______________
+
+
+
+ SweeD version 3.1 released by Nikolaos Alachiotis and Pavlos Pavlidis in January 2013.
+
+
+ Command:
+
+	 ../tools/SweeD -name gen2k -input chr7_genetic.vcf -grid 2000 -folded
+
+
+ Alignment 1
+
+		Sequences:		50
+		Sites:			702459
+		Discarded sites:	0
+
+		Processing:		193.17 seconds
+
+		Position:		6.182165e+07
+		Likelihood:		4.219571e+02
+		Alpha:			1.630959e-06
+
+
+ Total elapsed time 193.17 seconds.
+
+

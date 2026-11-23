@@ -1,0 +1,34 @@
+
+
+                                      _______________
+
+                                           SweeD
+                                      _______________
+
+
+
+ SweeD version 3.1 released by Nikolaos Alachiotis and Pavlos Pavlidis in January 2013.
+
+
+ Command:
+
+	 ../../tools/SweeD -name c2 -input c2.vcf -grid 2020 -folded -isfs ../soft_folded.sfs
+
+
+ Alignment 1
+
+		Chromosome:		7
+		Sequences:		50
+		Sites:			87138
+		Discarded sites:	0
+
+		Processing:		27.63 seconds
+
+		Position:		4.954477e+07
+		Likelihood:		5.181161e+01
+		Alpha:			5.194649e-05
+
+
+ Total elapsed time 27.63 seconds.
+
+

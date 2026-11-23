@@ -1,0 +1,14 @@
+# Python environment (recreate with the steps in SWEED_SETUP.md)
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Uncompressed VCFs: regenerate with `gunzip -k *.vcf.gz`.
+# The .vcf.gz originals ARE committed.
+*.vcf
+
+# SweeD build output: platform-specific, rebuild per SWEED_SETUP.md
+tools/

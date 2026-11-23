@@ -1,0 +1,33 @@
+
+
+                                      _______________
+
+                                           SweeD
+                                      _______________
+
+
+
+ SweeD version 3.1 released by Nikolaos Alachiotis and Pavlos Pavlidis in January 2013.
+
+
+ Command:
+
+	 ../tools/SweeD -name finfine -input fin_region.vcf -grid 2501 -folded -isfs chr9_folded.sfs
+
+
+ Alignment 1
+
+		Sequences:		50
+		Sites:			9626
+		Discarded sites:	0
+
+		Processing:		11.69 seconds
+
+		Position:		1.046238e+08
+		Likelihood:		3.502528e+02
+		Alpha:			2.838844e-06
+
+
+ Total elapsed time 11.69 seconds.
+
+
