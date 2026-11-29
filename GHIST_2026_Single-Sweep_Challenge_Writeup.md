@@ -8,8 +8,8 @@ We located the single hard sweep on the Final chromosome 9 data at 104.59–104.
 
 - **Challenge:** GHIST 2026, single sweep (one hard sweep; the rest of the chromosome neutral)
 - **Final submission (BED):** `9  104593775  104670760` (77 kb)
-- **Approach:** genome-wide SFS summary (dadi), whole-chromosome then 1 kb SweeD scans in base-pair coordinates, an independent check with windowed π and Tajima's D, and a recombination-map rescan that we tested and rejected for chromosome 9
-- **Tools:** SweeD 3.2.1, dadi, scikit-allel, cyvcf2, Python; no external data
+- **Approach:** whole-chromosome then 1 kb SweeD scans in base-pair coordinates, an independent check with windowed π and Tajima's D, and a recombination-map rescan that we tested and rejected for chromosome 9
+- **Tools:** SweeD 3.2.1, scikit-allel, cyvcf2, NumPy, Python; no external data
 
 ## Data
 
@@ -29,7 +29,7 @@ The VCFs carry no ancestral-allele field, so all frequency-based analyses used t
 
 Our pipeline ran a SweeD composite-likelihood scan in base-pair coordinates and accepted a peak only if plain windowed diversity agreed with it. We developed it on the Testing data and ran it unchanged on the Final data, except for the recombination-map step described in step 4.
 
-1. **Genome-wide summary.** We built the folded site frequency spectrum (SFS) with dadi (`projections=[25]`, `polarized=False`) and computed Watterson's θ, π and Tajima's D. With the given mutation rates these imply Ne of about 14,000–17,000 (chr7) and about 20,000 (chr9).
+1. **Genome-wide summary.** We computed Watterson's θ and π directly from the VCF genotypes (all 50 haplotypes) and divided by 4μ, giving Ne of about 14,000–17,000 (chr7) and about 20,000 (chr9). Ne fed only the rough selection-coefficient estimate in Results, not the sweep call. An initial exploratory look at the folded SFS with dadi was not used in any later calculation.
 2. **Whole-chromosome SweeD scan.** SweeD computes, at each grid point, the composite likelihood ratio (CLR) of a sweep at that point against the chromosome-wide background SFS (Nielsen et al. 2005; Pavlidis et al. 2013). We ran 2,000 grid points (about one per 80 kb), folded: `SweeD -name g2k -input data.vcf -grid 2000 -folded`
 3. **Fine scan of the peak.** We saved the chromosome-wide SFS (`-osfs`), cut a 2.5 Mb region around the top peak, and rescanned it at 1 kb spacing against that SFS (`-isfs`), so the region was compared with the whole chromosome rather than with itself.
 4. **Recombination-map rescan (tested, rejected for chr9).** To account for variable recombination we rewrote each SNP position as its genetic position (cM, interpolated from the HapMap map) and reran SweeD. On chr7 this shifted the peak by only 12 kb. On chr9 it produced false peaks at narrow hotspots of up to 46 cM/Mb, where the conversion stretches a short stretch into a long, SNP-poor one that SweeD scores as a sweep. We therefore used base-pair coordinates for the Final call.
@@ -91,7 +91,7 @@ All code, SweeD outputs and submission files are in our GitHub repository, [huck
 | --- | --- | --- |
 | [SweeD](https://cme.h-its.org/exelixis/web/software/sweed/) | 3.2.1 (source tarball; binary reports 3.1) | CLR sweep scans |
 | Python | 3.13.7 | Analysis and notebook |
-| dadi | 2.4.5 | Genome-wide SFS and summary statistics |
+| dadi | 2.4.5 | Exploratory SFS only; not used in the pipeline |
 | scikit-allel | 1.3.13 | Windowed π, Tajima's D, haplotype statistics |
 | cyvcf2 | 0.35.0 | VCF reading |
 | NumPy / SciPy / pandas / matplotlib | 2.5.5 / 1.18.1 / 3.1.1 / 3.11.2 | Numerics and figures |
@@ -118,7 +118,7 @@ Our intervals have no calibrated error bars, and we did not test how high SweeD'
 
 - Nielsen R, Williamson S, Kim Y, Hubisz MJ, Clark AG, Bustamante C (2005). Genomic scans for selective sweeps using SNP data. *Genome Research* 15:1566–1575.
 - Pavlidis P, Živković D, Stamatakis A, Alachiotis N (2013). SweeD: likelihood-based detection of selective sweeps in thousands of genomes. *Molecular Biology and Evolution* 30:2224–2234. Software: [SweeD](https://cme.h-its.org/exelixis/web/software/sweed/).
-- Gutenkunst RN, Hernandez RD, Williamson SH, Bustamante CD (2009). Inferring the joint demographic history of multiple populations from multidimensional SNP frequency data. *PLoS Genetics* 5:e1000695. (dadi)
+- Gutenkunst RN, Hernandez RD, Williamson SH, Bustamante CD (2009). Inferring the joint demographic history of multiple populations from multidimensional SNP frequency data. *PLoS Genetics* 5:e1000695. (dadi; exploratory use only)
 - Miles A et al. scikit-allel: explore and analyse genetic variation. Zenodo.
 - Pedersen BS, Quinlan AR (2017). cyvcf2: fast, flexible variant analysis with Python. *Bioinformatics* 33:1867–1869.
 - Anthropic. Claude Code, model Claude Opus 5.5.

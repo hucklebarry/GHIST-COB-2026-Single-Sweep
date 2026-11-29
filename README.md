@@ -21,7 +21,7 @@ The submission files are `onesweep_*_submission.bed` and `softsweep_*_submission
 ## Repository layout
 
 ```
-GHIST_2026.ipynb            main notebook: dadi SFS, SweeD results, plots, BED output
+GHIST_2026.ipynb            main notebook: exploratory dadi SFS, SweeD results, plots, BED output
 SWEED_SETUP.md              how to build and run SweeD on macOS
 popfile.txt                 sample → population map for dadi (all samples are "tsk")
 onesweep.{testing,final}.vcf.gz     single-sweep data
@@ -57,9 +57,11 @@ Then open `GHIST_2026.ipynb`, choose the **Python (GHIST)** kernel, and run all 
 
 ## What we did
 
-### 1. Genome-wide summary (dadi)
+### 1. Genome-wide summary
 
-The first part of the notebook builds the site frequency spectrum (SFS) with dadi: `projections=[25]`, folded (`polarized=False`) because the VCFs have no ancestral-allele annotation. It then computes Watterson's θ, π and Tajima's D for the whole chromosome. Combined with the given mutation rates (chr7: 1.44e-8, chr9: 1.29e-8), these give effective population sizes (Ne) of roughly 14,000–17,000 for chr7 and about 20,000 for chr9.
+The first notebook cells build a folded site frequency spectrum (SFS) with dadi (`projections=[25]`, `polarized=False`) and print Watterson's θ, π and Tajima's D. This was an initial exploration: **no later calculation uses the dadi output.** SweeD builds its own background spectrum from the VCF.
+
+Effective population size (Ne) was instead estimated from Watterson's θ and π computed directly on the VCF (all 50 haplotypes), divided by 4μ (chr7: μ = 1.44e-8, chr9: μ = 1.29e-8). That gives roughly 14,000–17,000 for chr7 and about 20,000 for chr9. Ne is used only for the rough selection-coefficient estimate, not for locating the sweep.
 
 ### 2. Single sweep: SweeD
 
