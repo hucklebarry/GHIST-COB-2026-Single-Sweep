@@ -23,6 +23,8 @@ The submission files are `onesweep_*_submission.bed` and `softsweep_*_submission
 ```
 GHIST_2026.ipynb            main notebook: exploratory dadi SFS, SweeD results, plots, BED output
 SWEED_SETUP.md              how to build and run SweeD on macOS
+sweep_pipeline.py           reusable single-sweep pipeline (VCF in, BED + summary + figure out)
+results/                    pipeline output for the Testing and Final data
 single_sweep_commands.sh    every single-sweep command as actually run, in order (from the session log)
 scripts/                    helper scripts used by those commands
 popfile.txt                 sample → population map for dadi (all samples are "tsk")
@@ -57,6 +59,31 @@ gunzip -k *.vcf.gz
 
 Then open `GHIST_2026.ipynb`, choose the **Python (GHIST)** kernel, and run all cells. Two cells near the top (`filename = …` and `popfile = …`) contain absolute paths. Change them to plain file names (`"onesweep.testing.vcf.gz"`, `"popfile.txt"`) if they still point at someone else's machine.
 
+## Reusable pipeline (single sweep)
+
+`sweep_pipeline.py` runs the whole single-sweep method on any one-chromosome VCF, with every choice made in code:
+
+```bash
+.venv/bin/python sweep_pipeline.py --vcf onesweep.final.vcf.gz --out results/final_chr9
+```
+
+1. Coarse SweeD scan of the whole chromosome (2,000 grid points, folded SFS), saving the chromosome-wide SFS.
+2. Fine scan at 1 kb spacing over the coarse peak ± 1.25 Mb, against that SFS.
+3. Interval = grid points within 50 CLR units of the fine-scan peak, written as a BED file.
+4. Diversity check: π and Tajima's D in 100 kb windows. It reports PASS if the interval holds a window in the lowest 1% of π on the chromosome.
+5. Writes `summary.txt` and `sweep.png` to the output folder.
+
+Every setting is a flag (`--within`, `--half-width`, `--fine-step`, `--window`, `--coarse-grid`); `--help` lists them. It takes about 3 minutes per chromosome.
+
+Results on the challenge data (in `results/`):
+
+| Data | Pipeline interval | Diversity check | Our submission (made by hand before the pipeline existed) |
+|---|---|---|---|
+| Testing (chr7) | 38,252,984–38,296,980 (44 kb) | PASS (π rank 3 of 1,594) | 38,204,016–38,333,940 (130 kb, "above half the peak") |
+| Final (chr9) | 104,594,568–104,668,560 (74 kb) | PASS (π rank 1 of 1,384) | 104,593,776–104,670,760 (77 kb, "within 50") |
+
+The chr9 interval differs slightly because the pipeline's fine-scan region is centred on the coarse peak, so its grid points fall in slightly different places. `single_sweep_commands.sh` is the record of the commands we actually ran for the submissions.
+
 ## What we did
 
 ### 1. Genome-wide summary
@@ -80,7 +107,7 @@ cd sweed_out
 
 (`region_*.vcf` is the VCF header plus the SNPs in that range, cut out with `awk`; see SWEED_SETUP.md.)
 
-- **Testing (chr7):** a single peak, CLR 324 at 38,284,972. Nothing else on the chromosome scored above about 19.
+- **Testing (chr7):** a single peak, CLR 324 at 38,284,972 in the fine scan. Apart from one isolated grid point at 40.20 Mb (CLR 53, neighbours near 0), nothing else on the chromosome scored above about 19.
 - **Final (chr9):** a single peak, CLR 418 at about 104.62 Mb. The 100 kb windows there have the lowest π on the chromosome (about 60× below the median) and the most negative Tajima's D (−2.7).
 
 **Interval width:** we reported every grid point within N CLR units of the peak. N = 10, 50 or half the peak gives intervals of roughly 25 kb, 75 kb and 170 kb. SweeD's CLR is not a calibrated likelihood, so none of these is a true confidence interval.

@@ -1,0 +1,13 @@
+input	onesweep.testing.vcf.gz
+chromosome	7
+haplotypes	50
+coarse_peak	38288964	CLR 322.3
+background_max_CLR	53.3
+fine_region	37038964-39538964
+fine_peak	38284984	CLR 324.2
+interval_rule	within 50 CLR units of the peak
+interval	38252984-38296980	44.0 kb
+bed	7	38252983	38296980
+pi_rank	3 of 1594	12x below median
+tajima_d_min	-2.07	rank 2
+diversity_check	PASS

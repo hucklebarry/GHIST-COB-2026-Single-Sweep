@@ -1,0 +1,33 @@
+
+
+                                      _______________
+
+                                           SweeD
+                                      _______________
+
+
+
+ SweeD version 3.1 released by Nikolaos Alachiotis and Pavlos Pavlidis in January 2013.
+
+
+ Command:
+
+	 /Users/Barryng/Work/GHIST/tools/SweeD -name fine -input region.vcf -grid 2501 -folded -isfs chromosome.sfs
+
+
+ Alignment 1
+
+		Sequences:		50
+		Sites:			9404
+		Discarded sites:	0
+
+		Processing:		11.67 seconds
+
+		Position:		1.046236e+08
+		Likelihood:		3.592727e+02
+		Alpha:			2.786720e-06
+
+
+ Total elapsed time 11.67 seconds.
+
+

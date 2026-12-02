@@ -1,0 +1,13 @@
+input	onesweep.final.vcf.gz
+chromosome	9
+haplotypes	50
+coarse_peak	104619472	CLR 418.2
+background_max_CLR	111.9
+fine_region	103369472-105869472
+fine_peak	104623560	CLR 359.3
+interval_rule	within 50 CLR units of the peak
+interval	104594568-104668560	74.0 kb
+bed	9	104594567	104668560
+pi_rank	1 of 1384	58x below median
+tajima_d_min	-2.70	rank 1
+diversity_check	PASS
