@@ -12,7 +12,7 @@
 
  Command:
 
-	 /Users/Barryng/Work/GHIST/tools/SweeD -name fine -input region.vcf -grid 2501 -folded -isfs chromosome.sfs
+	 ../../tools/SweeD -name fine -input region.vcf -grid 2501 -folded -isfs chromosome.sfs
 
 
  Alignment 1

@@ -12,7 +12,7 @@
 
  Command:
 
-	 /Users/Barryng/Work/GHIST/tools/SweeD -name coarse -input input.vcf -grid 2000 -folded -osfs chromosome.sfs
+	 ../../tools/SweeD -name coarse -input input.vcf -grid 2000 -folded -osfs chromosome.sfs
 
 
  Alignment 1

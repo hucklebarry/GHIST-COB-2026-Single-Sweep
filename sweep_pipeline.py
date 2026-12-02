@@ -15,6 +15,7 @@ Usage (from the repository root, after building tools/SweeD per SWEED_SETUP.md):
   .venv/bin/python sweep_pipeline.py --vcf onesweep.final.vcf.gz --out results/final_chr9
 """
 import argparse
+import os
 import gzip
 import shutil
 import subprocess
@@ -42,7 +43,7 @@ def parse_args():
 def run_sweed(sweed, name, vcf, grid, workdir, extra=()):
     for f in workdir.glob(f"SweeD_*.{name}"):
         f.unlink()
-    cmd = [str(sweed), "-name", name, "-input", str(vcf), "-grid", str(grid), "-folded", *extra]
+    cmd = [os.path.relpath(sweed, workdir), "-name", name, "-input", str(vcf), "-grid", str(grid), "-folded", *extra]
     print("  $", " ".join(cmd), flush=True)
     with open(workdir / f"{name}.log", "w") as log:
         subprocess.run(cmd, cwd=workdir, stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -136,7 +137,7 @@ def main():
     s, e = contiguous_interval(fine, fpk.clr - a.within)
     bed = out / "sweep.bed"
     bed.write_text(f"{chrom}\t{s - 1}\t{e}\n")
-    print(f"    {s:,}-{e:,} ({(e - s) / 1e3:.1f} kb) -> {bed}")
+    print(f"    {s:,}-{e:,} ({(e - s) / 1e3:.1f} kb) -> {os.path.relpath(bed)}")
 
     print(f"[4] diversity check: pi and Tajima's D in {a.window // 1000} kb windows", flush=True)
     win, n = window_stats(vcf_in, a.window)
@@ -181,7 +182,7 @@ def main():
         ax[2].legend(loc="upper right")
         plt.tight_layout()
         fig.savefig(out / "sweep.png", dpi=150)
-        print(f"    figure -> {out / 'sweep.png'}")
+        print(f"    figure -> {os.path.relpath(out / 'sweep.png')}")
     print("done", flush=True)
 
 

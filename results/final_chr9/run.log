@@ -1,13 +1,13 @@
 [0] preparing plain-text VCF
 [1] coarse scan of the whole chromosome
-  $ /Users/Barryng/Work/GHIST/tools/SweeD -name coarse -input input.vcf -grid 2000 -folded -osfs chromosome.sfs
+  $ ../../tools/SweeD -name coarse -input input.vcf -grid 2000 -folded -osfs chromosome.sfs
     peak CLR 418.2 at 104,619,472; highest outside the fine region 111.9
 [2] fine scan around the coarse peak
-  $ /Users/Barryng/Work/GHIST/tools/SweeD -name fine -input region.vcf -grid 2501 -folded -isfs chromosome.sfs
+  $ ../../tools/SweeD -name fine -input region.vcf -grid 2501 -folded -isfs chromosome.sfs
     peak CLR 359.3 at 104,623,560
 [3] interval: points within 50 CLR units of the peak
-    104,594,568-104,668,560 (74.0 kb) -> /Users/Barryng/Work/GHIST/results/final_chr9/sweep.bed
+    104,594,568-104,668,560 (74.0 kb) -> results/final_chr9/sweep.bed
 [4] diversity check: pi and Tajima's D in 100 kb windows
     lowest pi in interval: rank 1 of 1384 windows (58x below median); Tajima's D min -2.70 (rank 1) -> PASS
-    figure -> /Users/Barryng/Work/GHIST/results/final_chr9/sweep.png
+    figure -> results/final_chr9/sweep.png
 done

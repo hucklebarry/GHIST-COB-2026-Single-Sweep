@@ -57,7 +57,7 @@ gunzip -k *.vcf.gz
 # 3. Build SweeD into tools/; full instructions and pitfalls in SWEED_SETUP.md
 ```
 
-Then open `GHIST_2026.ipynb`, choose the **Python (GHIST)** kernel, and run all cells. Two cells near the top (`filename = …` and `popfile = …`) contain absolute paths. Change them to plain file names (`"onesweep.testing.vcf.gz"`, `"popfile.txt"`) if they still point at someone else's machine.
+Then open `GHIST_2026.ipynb`, choose the **Python (GHIST)** kernel, and run all cells from the repository folder.
 
 ## Reusable pipeline (single sweep)
 
