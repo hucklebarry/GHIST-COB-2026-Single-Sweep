@@ -23,6 +23,8 @@ The submission files are `onesweep_*_submission.bed` and `softsweep_*_submission
 ```
 GHIST_2026.ipynb            main notebook: exploratory dadi SFS, SweeD results, plots, BED output
 SWEED_SETUP.md              how to build and run SweeD on macOS
+single_sweep_commands.sh    every single-sweep command as actually run, in order (from the session log)
+scripts/                    helper scripts used by those commands
 popfile.txt                 sample → population map for dadi (all samples are "tsk")
 onesweep.{testing,final}.vcf.gz     single-sweep data
 softsweep.{testing,final}.vcf.gz    soft-sweep data
