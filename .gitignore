@@ -12,3 +12,7 @@ __pycache__/
 
 # SweeD build output: platform-specific, rebuild per SWEED_SETUP.md
 tools/
+
+# Writeups live on the Synapse wiki, not in the repo
+*Writeup*
+writeup_*
